@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Models (large binary weights — download on first run)
+models/
+
+# Generated alert output
+alerts/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Planning / docs
+plan.md
+README.md
+
+# Models (local weights)
+models/
+
+# Known faces (personal data)
+known_faces/
