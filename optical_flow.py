@@ -10,10 +10,10 @@ SHELF_ZONE = None  # (x, y, w, h)
 
 def set_shelf_zone(frame):
     global SHELF_ZONE
-    print("Draw shelf zone with mouse, then press ENTER/SPACE to confirm (C to cancel).")
+    print("Draw shelf zone with mouse, then press ENTER/SPACE to confirm (C/ESC to skip).")
     roi = cv2.selectROI("Select Shelf Zone", frame, showCrosshair=True, fromCenter=False)
     cv2.destroyWindow("Select Shelf Zone")
-    SHELF_ZONE = roi if roi != (0, 0, 0, 0) else None
+    SHELF_ZONE = roi if (roi != (0, 0, 0, 0) and roi[2] > 0 and roi[3] > 0) else None
     return SHELF_ZONE
 
 
