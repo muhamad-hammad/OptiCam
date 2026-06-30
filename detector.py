@@ -5,7 +5,7 @@ LABELS_OF_INTEREST = {"person", "backpack", "handbag", "suitcase", "bottle"}
 _model = None
 
 
-def load_model(path="models/yolov8n.pt"):
+def load_model(path="models/yolov8m.pt"):
     global _model
     _model = YOLO(path)
     return _model
