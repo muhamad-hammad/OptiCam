@@ -60,14 +60,27 @@ def main(source):
     face_db = fr.build_database("known_faces")
     print(f"  {len(face_db)} known face(s) loaded.")
 
-    cap = cv2.VideoCapture(source)
+    backend = cv2.CAP_DSHOW if isinstance(source, int) else cv2.CAP_ANY
+    cap = cv2.VideoCapture(source, backend)
+    cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
     if not cap.isOpened():
         print(f"ERROR: Cannot open source: {source}")
         return
 
     print("Feed open. Press 'q' to quit.")
 
+    for _ in range(10):
+        cap.read()
+
     ret, first_frame = cap.read()
+    if not ret:
+        cap.release()
+        time.sleep(2.0)
+        cap = cv2.VideoCapture(source, backend)
+        cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        for _ in range(10):
+            cap.read()
+        ret, first_frame = cap.read()
     if not ret:
         print("ERROR: Could not read first frame.")
         cap.release()
@@ -228,7 +241,10 @@ def main(source):
         cv2.imshow("OptiCam", frame)
         prev_gray = curr_gray
 
-        if cv2.waitKey(1) & 0xFF == ord("q"):
+        key = cv2.waitKey(1) & 0xFF
+        if key == ord("q"):
+            break
+        if cv2.getWindowProperty("OptiCam", cv2.WND_PROP_VISIBLE) < 1:
             break
 
         ret, frame = cap.read()
