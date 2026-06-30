@@ -18,7 +18,6 @@ def _bbox_overlap(b1, b2):
 
 
 def compute_risk(person, bag_bboxes):
-    # risk = (is_unknown × 0.4) + (behavior_score × 0.4) + (bag_interaction × 0.2)
     is_unknown = 1.0 if person["name"] == "Unknown" else 0.0
     behavior_score = float(person.get("behavior_score", 0.0))
 

@@ -27,7 +27,6 @@ def match_score(des1, des2):
 
 
 def reid_or_new(crop, lost_persons):
-    """Compare crop against recently-lost persons. Returns (matched_pid, descriptor)."""
     des = extract_descriptor(crop)
     best_pid, best_score = None, float("inf")
 
